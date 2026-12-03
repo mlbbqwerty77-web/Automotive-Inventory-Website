@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX MOTORS | Luxury & Exotic Dealership</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#060608',
+                        charcoal: '#0e0e13',
+                        surface: '#14141c',
+                        gold: '#d4af37',
+                        goldLight: '#f6df92',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg-obsidian: #060608;
+            --bg-charcoal: #0e0e13;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f6df92;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom sleek scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060608;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #252532;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* Gold gradient text & button treatments */
+        .gold-text {
+            background: linear-gradient(135deg, #ffffff 0%, #f6df92 48%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-button {
+            background: linear-gradient(135deg, #f6df92 0%, #d4af37 55%, #a88318 100%);
+            color: #060608;
+            box-shadow: 0 12px 30px -6px rgba(212, 175, 55, 0.38);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .gold-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px -6px rgba(212, 175, 55, 0.55);
+            filter: brightness(1.06);
+        }
+
+        /* Glassmorphism panel */
+        .glass-card {
+            background: rgba(16, 16, 23, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Hero vignette */
+        .hero-vignette {
+            background:
+                linear-gradient(90deg, rgba(6, 6, 8, 0.96) 0%, rgba(6, 6, 8, 0.76) 52%, rgba(6, 6, 8, 0.32) 100%),
+                linear-gradient(to top, rgba(6, 6, 8, 1) 0%, rgba(6, 6, 8, 0) 30%);
+        }
+
+        /* Vehicle card hover lift & zoom */
+        .vehicle-card {
+            background: #0e0e13;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.85), 0 0 30px rgba(212, 175, 55, 0.12);
+        }
+
+        .vehicle-card:hover .vehicle-photo {
+            transform: scale(1.06);
+        }
+
+        .vehicle-photo {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Styled select arrows */
+        select.custom-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23d4af37'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.9rem center;
+            background-size: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#" class="text-xl sm:text-2xl font-black tracking-[0.22em] text-white flex items-center gap-2 shrink-0">
+                <span>APEX</span>
+                <span class="gold-text">MOTORS</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
+                <a href="#inventory" class="hover:text-gold transition-colors">Inventory</a>
+                <a href="#locations" class="hover:text-gold transition-colors">Showrooms</a>
+                <a href="#concierge" class="hover:text-gold transition-colors">Concierge</a>
+            </nav>
+
+            <button
+                type="button"
+                id="currencyToggleBtn"
+                onclick="cycleCurrency()"
+                class="px-4 py-2 rounded-full bg-gold/10 hover:bg-gold border border-gold/50 text-gold hover:text-obsidian text-xs font-extrabold tracking-wider uppercase transition-all cursor-pointer shrink-0"
+                title="Switch display currency"
+            >
+                USD ($)
+            </button>
+        </div>
+    </header>
+
+    <!-- Full-Bleed Hero Banner -->
+    <section class="relative min-h-[88vh] pt-28 pb-16 px-4 sm:px-8 flex items-center overflow-hidden">
+        <img
+            src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            onerror="handlePhotoError(this, 0)"
+            alt="Exotic Supercar in Dark Studio Lighting"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 hero-vignette"></div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian/80 border border-gold/40 text-goldLight text-[11px] font-bold uppercase tracking-[0.2em]">
+                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    Certified Exotic &amp; Luxury Dealership
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.07] tracking-tight text-white">
+                    Drive Beyond <br>
+                    <span class="font-serif italic font-semibold gold-text">Ordinary</span> Limits.
+                </h1>
+
+                <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl">
+                    Hand-selected supercars, bespoke luxury SUVs, and flagship grand tourers across Georgia. Verified provenance, transparent pricing, and private showroom viewings.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#inventory" class="gold-button px-7 py-4 rounded-xl font-extrabold text-xs uppercase tracking-[0.18em]">
+                        Explore Collection
+                    </a>
+                    <button
+                        type="button"
+                        onclick="openInspectionModal(1)"
+                        class="px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/20 hover:border-gold/60 text-white font-bold text-xs uppercase tracking-[0.18em] transition-all cursor-pointer"
+                    >
+                        Inspect Flagship V10
+                    </button>
+                </div>
+            </div>
+
+            <!-- Spotlight Card -->
+            <div class="lg:col-span-5 flex lg:justify-end">
+                <div
+                    onclick="openInspectionModal(1)"
+                    class="glass-card rounded-2xl p-4 flex items-center gap-4 max-w-md w-full border-gold/30 hover:border-gold transition-all cursor-pointer group"
+                >
+                    <div class="w-24 h-16 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-surface">
+                        <img
+                            src="https://images.pexels.com/photos/3752169/pexels-photo-3752169.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            onerror="handlePhotoError(this, 1)"
+                            alt="Lamborghini Huracan EVO Spotlight"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Flagship Spotlight</div>
+                        <div class="text-sm font-extrabold text-white truncate">Lamborghini Huracán EVO</div>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="text-xs text-slate-400">640 HP • 2.9s • Tbilisi</span>
+                            <span id="spotlightPrice" class="text-sm font-black gold-text">$265,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showroom Metrics Strip -->
+    <section class="bg-charcoal border-y border-white/10 py-9 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div class="p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+                <div class="text-2xl sm:text-3xl font-black text-gold">140+</div>
+                <div class="text-[11px] uppercase tracking-[0.18em] text-slate-400 font-semibold mt-1">Curated Vehicles</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+                <div class="text-2xl sm:text-3xl font-black text-gold">100%</div>
+                <div class="text-[11px] uppercase tracking-[0.18em] text-slate-400 font-semibold mt-1">Verified History</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+                <div class="text-2xl sm:text-3xl font-black text-gold">4 Cities</div>
+                <div class="text-[11px] uppercase tracking-[0.18em] text-slate-400 font-semibold mt-1">Showroom Hubs</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+                <div class="text-2xl sm:text-3xl font-black text-gold">24/7</div>
+                <div class="text-[11px] uppercase tracking-[0.18em] text-slate-400 font-semibold mt-1">Concierge Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Multi-Criteria Filter Bar -->
+    <section id="inventory" class="max-w-7xl mx-auto px-4 sm:px-8 pt-14 pb-8">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 shadow-2xl">
+            <div class="flex flex-col gap-2">
+                <label for="searchModelInput" class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                    Model or Brand
+                </label>
+                <input
+                    type="text"
+                    id="searchModelInput"
+                    oninput="applyInventoryFilters()"
+                    placeholder="e.g. Porsche, Ferrari, G 63..."
+                    class="w-full rounded-xl bg-obsidian/90 border border-white/10 focus:border-gold px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+                />
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="locationFilterSelect" class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                    Vehicle Location
+                </label>
+                <select
+                    id="locationFilterSelect"
+                    onchange="applyInventoryFilters()"
+                    class="custom-select w-full rounded-xl bg-obsidian/90 border border-white/10 focus:border-gold px-4 py-3 text-sm text-white outline-none transition-colors cursor-pointer"
+                >
+                    <option value="all">All Showrooms</option>
+                    <option value="Tbilisi">Tbilisi</option>
+                    <option value="Batumi">Batumi</option>
+                    <option value="Kutaisi">Kutaisi</option>
+                    <option value="Rustavi">Rustavi</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="categoryFilterSelect" class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                    Body Style
+                </label>
+                <select
+                    id="categoryFilterSelect"
+                    onchange="applyInventoryFilters()"
+                    class="custom-select w-full rounded-xl bg-obsidian/90 border border-white/10 focus:border-gold px-4 py-3 text-sm text-white outline-none transition-colors cursor-pointer"
+                >
+                    <option value="all">All Categories</option>
+                    <option value="Supercar">Supercar</option>
+                    <option value="Luxury SUV">Luxury SUV</option>
+                    <option value="Sport Coupe">Sport Coupe</option>
+                    <option value="Executive Sedan">Executive Sedan</option>
+                    <option value="Electric">Electric</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="budgetFilterSelect" class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                    Max Budget (USD)
+                </label>
+                <select
+                    id="budgetFilterSelect"
+                    onchange="applyInventoryFilters()"
+                    class="custom-select w-full rounded-xl bg-obsidian/90 border border-white/10 focus:border-gold px-4 py-3 text-sm text-white outline-none transition-colors cursor-pointer"
+                >
+                    <option value="all">Any Price</option>
+                    <option value="100000">Up to $100,000</option>
+                    <option value="160000">Up to $160,000</option>
+                    <option value="240000">Up to $240,000</option>
+                    <option value="400000">Up to $400,000</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicle Inventory Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 pb-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Available Stock</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Showroom Collection</h2>
+            </div>
+            <p id="inventoryCountLabel" class="text-sm text-slate-400 font-medium">Showing 8 vehicles</p>
+        </div>
+
+        <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+            <!-- Vehicle cards rendered dynamically via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Showroom Locations Section -->
+    <section id="locations" class="bg-charcoal border-t border-white/10 py-16 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-10">
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Physical Locations</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Visit Our Showrooms</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-5 space-y-2">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-gold">Tbilisi</div>
+                    <div class="text-base font-bold text-white">Vake Flagship Gallery</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">45 Ilia Chavchavadze Ave, Tbilisi 0179</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-5 space-y-2">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-gold">Batumi</div>
+                    <div class="text-base font-bold text-white">Black Sea Boulevard Hub</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">12 Sherif Khimshiashvili St, Batumi 6010</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-5 space-y-2">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-gold">Kutaisi</div>
+                    <div class="text-base font-bold text-white">Western Regional Center</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">28 Shota Rustaveli Ave, Kutaisi 4600</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-5 space-y-2">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-gold">Rustavi</div>
+                    <div class="text-base font-bold text-white">Auto Complex VIP Pavilion</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Sector 4, International Auto Hub, Rustavi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="concierge" class="bg-obsidian border-t border-white/10 py-10 px-4 sm:px-8 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="font-black tracking-[0.2em] text-white text-sm">
+                APEX <span class="text-gold">MOTORS</span>
+            </div>
+            <div>Private Concierge: +995 555 18 20 26 • concierge@apexmotors.ge</div>
+            <div>© 2026 APEX MOTORS. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Interactive Vehicle Inspection Modal -->
+    <div
+        id="inspectionModal"
+        onclick="handleBackdropClick(event)"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-xl p-4 overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalVehicleTitle"
+    >
+        <div class="bg-charcoal border border-gold/35 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative my-auto">
+            <button
+                type="button"
+                onclick="closeInspectionModal()"
+                aria-label="Close inspection modal"
+                class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-obsidian/85 hover:bg-gold border border-white/20 text-white hover:text-obsidian flex items-center justify-center font-bold transition-all cursor-pointer"
+            >
+                ✕
+            </button>
+
+            <!-- Photo Stage & Angle Switcher -->
+            <div class="relative h-64 sm:h-96 bg-obsidian overflow-hidden border-b border-white/10">
+                <img
+                    id="modalActivePhoto"
+                    src=""
+                    alt="Selected Vehicle Angle"
+                    class="w-full h-full object-cover object-center"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-black/50 pointer-events-none"></div>
+
+                <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2">
+                    <span id="modalVehicleBadge" class="px-3 py-1 rounded-full bg-obsidian/85 border border-gold/50 text-gold text-[10px] font-extrabold uppercase tracking-[0.18em]">
+                        Certified
+                    </span>
+                    <span id="modalPhotoCaption" class="px-3 py-1 rounded-full bg-obsidian/75 border border-white/15 text-slate-200 text-[10px] font-semibold uppercase tracking-[0.14em]">
+                        Exterior View
+                    </span>
+                </div>
+
+                <div id="modalThumbnails" class="absolute bottom-4 right-4 z-20 flex items-center gap-2 bg-obsidian/80 backdrop-blur-md p-2 rounded-2xl border border-white/15">
+                    <!-- Thumbnails populated via JS -->
+                </div>
+            </div>
+
+            <!-- Vehicle Specifications & Booking -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div>
+                        <div id="modalVehicleMeta" class="text-xs font-bold uppercase tracking-[0.18em] text-gold">2023 • Supercar</div>
+                        <h3 id="modalVehicleTitle" class="text-2xl sm:text-3xl font-black text-white mt-1">Vehicle Name</h3>
+                    </div>
+                    <div class="sm:text-right">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-bold">Listing Price</div>
+                        <div id="modalVehiclePrice" class="text-2xl sm:text-3xl font-black gold-text">$0</div>
+                    </div>
+                </div>
+
+                <p id="modalVehicleDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                    <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Powertrain</div>
+                        <div id="modalSpecEngine" class="text-sm font-extrabold text-white mt-1">—</div>
+                    </div>
+                    <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">0–100 km/h</div>
+                        <div id="modalSpecAccel" class="text-sm font-extrabold text-gold mt-1">—</div>
+                    </div>
+                    <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Mileage</div>
+                        <div id="modalSpecMileage" class="text-sm font-extrabold text-white mt-1">—</div>
+                    </div>
+                    <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Location</div>
+                        <div id="modalSpecCity" class="text-sm font-extrabold text-white mt-1">—</div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-bold">Showroom Address</div>
+                        <div id="modalShowroomAddress" class="text-xs sm:text-sm font-bold text-white mt-0.5">—</div>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="toggleReservationForm()"
+                        id="reserveViewingBtn"
+                        class="gold-button px-6 py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-[0.16em] cursor-pointer shrink-0"
+                    >
+                        Schedule Test Drive
+                    </button>
+                </div>
+
+                <!-- Inline Test-Drive Booking Form -->
+                <form id="reservationForm" onsubmit="submitReservation(event)" class="hidden rounded-2xl bg-obsidian/90 border border-gold/30 p-4 sm:p-5 space-y-4">
+                    <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-gold">Request Private Appointment</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input
+                            type="text"
+                            id="buyerNameInput"
+                            required
+                            placeholder="Full Name"
+                            class="rounded-xl bg-charcoal border border-white/15 focus:border-gold px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none"
+                        />
+                        <input
+                            type="tel"
+                            id="buyerPhoneInput"
+                            required
+                            placeholder="Phone (+995 5XX XX XX XX)"
+                            class="rounded-xl bg-charcoal border border-white/15 focus:border-gold px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none"
+                        />
+                        <input
+                            type="date"
+                            id="buyerDateInput"
+                            required
+                            class="rounded-xl bg-charcoal border border-white/15 focus:border-gold px-3.5 py-2.5 text-xs text-white outline-none"
+                        />
+                    </div>
+                    <div class="flex justify-end gap-2.5">
+                        <button
+                            type="button"
+                            onclick="toggleReservationForm()"
+                            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white cursor-pointer"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="gold-button px-5 py-2 rounded-xl font-extrabold text-xs uppercase tracking-wider cursor-pointer"
+                        >
+                            Confirm Request
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Inline Status Notice (no alert() or confirm()) -->
+                <div
+                    id="reservationNotice"
+                    class="hidden rounded-2xl bg-emerald-950/80 border border-emerald-500/40 px-4 py-3.5 text-xs sm:text-sm text-emerald-200 flex items-center gap-3"
+                >
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold shrink-0">✓</span>
+                    <span id="reservationNoticeText">Appointment request received.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Reliable automotive fallback photographs in case a network image fails
+        const FALLBACK_GALLERY = [
+            "https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "https://images.pexels.com/photos/3752169/pexels-photo-3752169.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            "https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ];
+
+        function handlePhotoError(imgElement, fallbackIndex = 0) {
+            if (!imgElement || imgElement.dataset.fallbackApplied === "true") return;
+            imgElement.dataset.fallbackApplied = "true";
+            imgElement.src = FALLBACK_GALLERY[fallbackIndex % FALLBACK_GALLERY.length];
+        }
+
+        // Showroom inventory dataset
+        const VEHICLES = [
+            {
+                id: 1,
+                name: "Lamborghini Huracán EVO",
+                year: 2023,
+                category: "Supercar",
+                priceUSD: 265000,
+                location: "Tbilisi",
+                address: "45 Ilia Chavchavadze Ave, Tbilisi",
+                engine: "5.2L V10 (640 HP)",
+                powerShort: "640 HP",
+                accel: "2.9 sec",
+                mileage: "4,200 km",
+                badge: "Exotic Arrival",
+                description: "Naturally aspirated 5.2L V10 coupe finished in Grigio Titans with full Alcantara cabin, carbon-ceramic brakes, and front axle lift system.",
+                photos: [
+                    {
+                        url: "https://images.pexels.com/photos/3752169/pexels-photo-3752169.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Front Three-Quarter"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Studio Profile"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Performance Detail"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                name: "Porsche 911 GT3 (992)",
+                year: 2023,
+                category: "Supercar",
+                priceUSD: 229000,
+                location: "Batumi",
+                address: "12 Sherif Khimshiashvili St, Batumi",
+                engine: "4.0L Flat-6 (510 HP)",
+                powerShort: "510 HP",
+                accel: "3.4 sec",
+                mileage: "3,100 km",
+                badge: "Track Spec",
+                description: "High-revving 4.0L naturally aspirated flat-six with swan-neck rear wing, PDK transmission, carbon bucket seats, and Clubsport trim.",
+                photos: [
+                    {
+                        url: "https://images.pexels.com/photos/3874337/pexels-photo-3874337.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Exterior Stance"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/3972755/pexels-photo-3972755.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Dynamic Angle"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Cockpit View"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                name: "Mercedes-AMG G 63 Magno",
+                year: 2022,
+                category: "Luxury SUV",
+                priceUSD: 178000,
+                location: "Tbilisi",
+                address: "45 Ilia Chavchavadze Ave, Tbilisi",
+                engine: "4.0L V8 Biturbo (585 HP)",
+                powerShort: "585 HP",
+                accel: "4.5 sec",
+                mileage: "18,500 km",
+                badge: "VIP Spec",
+                description: "Matte Night Black Magno exterior paired with diamond-stitched Nappa leather, AMG ride control, and 22-inch forged wheels.",
+                photos: [
+                    {
+                        url: "https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Exterior Front"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/2365572/pexels-photo-2365572.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Side & Wheel Spec"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/136872/pexels-photo-136872.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Cabin & Trim"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                name: "BMW M4 Competition xDrive",
+                year: 2024,
+                category: "Sport Coupe",
+                priceUSD: 89500,
+                location: "Batumi",
+                address: "12 Sherif Khimshiashvili St, Batumi",
+                engine: "3.0L Twin-Turbo (510 HP)",
+                powerShort: "510 HP",
+                accel: "3.5 sec",
+                mileage: "5,800 km",
+                badge: "Clean Title",
+                description: "M xDrive all-wheel-drive coupe featuring carbon exterior accents, M carbon bucket seats, Laserlight optics, and Harman Kardon audio.",
+                photos: [
+                    {
+                        url: "https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Front Coupe View"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/892522/pexels-photo-892522.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Side Profile"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/707046/pexels-photo-707046.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Sport Detail"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                name: "Ferrari F8 Tributo",
+                year: 2022,
+                category: "Supercar",
+                priceUSD: 315000,
+                location: "Tbilisi",
+                address: "45 Ilia Chavchavadze Ave, Tbilisi",
+                engine: "3.9L Twin-Turbo V8 (720 HP)",
+                powerShort: "720 HP",
+                accel: "2.9 sec",
+                mileage: "2,900 km",
+                badge: "Collector Grade",
+                description: "Twin-turbo 3.9L V8 berlinetta in Rosso Corsa with Cuoio leather seating, carbon driver zone with LED shift lights, and Scuderia shields.",
+                photos: [
+                    {
+                        url: "https://images.pexels.com/photos/337909/pexels-photo-337909.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Rosso Corsa Exterior"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/2664399/pexels-photo-2664399.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Aero Side Line"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/3954440/pexels-photo-3954440.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Rear Haunches"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                name: "Audi RS7 Sportback Performance",
+                year: 2023,
+                category: "Executive Sedan",
+                priceUSD: 112000,
+                location: "Kutaisi",
+                address: "28 Shota Rustaveli Ave, Kutaisi",
+                engine: "4.0L V8 TFSI (630 HP)",
+                powerShort: "630 HP",
+                accel: "3.3 sec",
+                mileage: "11,400 km",
+                badge: "Customs Cleared",
+                description: "Nardo Gray grand tourer with Black Optic styling, RS Dynamic package, ceramic brakes, adaptive air suspension, and Bang & Olufsen 3D audio.",
+                photos: [
+                    {
+                        url: "https://images.pexels.com/photos/1035108/pexels-photo-1035108.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Sportback Exterior"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Front Grille & Lights"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/244206/pexels-photo-244206.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Cabin & Console"
+                    }
+                ]
+            },
+            {
+                id: 7,
+                name: "Porsche Taycan Turbo S",
+                year: 2023,
+                category: "Electric",
+                priceUSD: 108000,
+                location: "Rustavi",
+                address: "Sector 4, International Auto Hub, Rustavi",
+                engine: "Dual Motor EV (761 HP)",
+                powerShort: "761 HP",
+                accel: "2.8 sec",
+                mileage: "8,900 km",
+                badge: "Zero Emissions",
+                description: "800-volt electric performance sedan with Performance Battery Plus, forged aero wheels, panoramic glass roof, and Sport Chrono package.",
+                photos: [
+                    {
+                        url: "https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Electric Gran Turismo"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/1280560/pexels-photo-1280560.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Rear Light Signature"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/3874337/pexels-photo-3874337.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Road Profile"
+                    }
+                ]
+            },
+            {
+                id: 8,
+                name: "Range Rover Autobiography P530",
+                year: 2023,
+                category: "Luxury SUV",
+                priceUSD: 149000,
+                location: "Kutaisi",
+                address: "28 Shota Rustaveli Ave, Kutaisi",
+                engine: "4.4L V8 Twin-Turbo (530 HP)",
+                powerShort: "530 HP",
+                accel: "4.6 sec",
+                mileage: "14,000 km",
+                badge: "First Class",
+                description: "Santorini Black flagship SUV with semi-aniline leather lounge seating, all-wheel steering, and Meridian Signature sound.",
+                photos: [
+                    {
+                        url: "https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Autobiography Exterior"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/1638459/pexels-photo-1638459.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "Side Silhouette"
+                    },
+                    {
+                        url: "https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                        caption: "SUV Presence"
+                    }
+                ]
+            }
+        ];
+
+        // Currency configuration (USD base)
+        const CURRENCIES = [
+            { code: "USD", symbol: "$", rate: 1, label: "USD ($)" },
+            { code: "EUR", symbol: "€", rate: 0.92, label: "EUR (€)" },
+            { code: "GEL", symbol: "₾", rate: 2.75, label: "GEL (₾)" }
+        ];
+        let currencyIndex = 0;
+
+        // Active modal state
+        let activeVehicle = null;
+        let activePhotoIdx = 0;
+
+        function formatCurrency(amountUSD) {
+            const c = CURRENCIES[currencyIndex];
+            const converted = Math.round(amountUSD * c.rate).toLocaleString("en-US");
+            return c.code === "GEL" ? `${converted} ₾` : `${c.symbol}${converted}`;
+        }
+
+        function cycleCurrency() {
+            currencyIndex = (currencyIndex + 1) % CURRENCIES.length;
+            document.getElementById("currencyToggleBtn").textContent = CURRENCIES[currencyIndex].label;
+
+            const flagship = VEHICLES.find(v => v.id === 1);
+            if (flagship) {
+                document.getElementById("spotlightPrice").textContent = formatCurrency(flagship.priceUSD);
+            }
+
+            applyInventoryFilters();
+
+            if (activeVehicle) {
+                document.getElementById("modalVehiclePrice").textContent = formatCurrency(activeVehicle.priceUSD);
+            }
+        }
+
+        function renderVehicleCards(list) {
+            const grid = document.getElementById("vehicleGrid");
+            const countLabel = document.getElementById("inventoryCountLabel");
+            grid.innerHTML = "";
+            countLabel.textContent = `Showing ${list.length} ${list.length === 1 ? "vehicle" : "vehicles"}`;
+
+            if (!list.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-3xl p-10 text-center space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold">No Matching Stock</div>
+                        <h3 class="text-xl font-extrabold text-white">No vehicles match your current filters</h3>
+                        <p class="text-sm text-slate-400 max-w-md mx-auto">Reset your filters to view all supercars, SUVs, and grand tourers across all locations.</p>
+                        <button
+                            type="button"
+                            onclick="resetInventoryFilters()"
+                            class="gold-button mt-2 px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider cursor-pointer"
+                        >
+                            Reset Filters
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach((car, index) => {
+                const primaryPhoto = car.photos[0];
+                const card = document.createElement("article");
+                card.className = "vehicle-card rounded-3xl overflow-hidden flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div onclick="openInspectionModal(${car.id})" class="relative h-52 sm:h-56 bg-surface overflow-hidden border-b border-white/5 cursor-pointer">
+                            <span class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
+                                ${car.location}
+                            </span>
+                            <span class="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-md bg-gold text-obsidian text-[10px] font-black uppercase tracking-wider">
+                                ${car.badge}
+                            </span>
+                            <img
+                                src="${primaryPhoto.url}"
+                                onerror="handlePhotoError(this, ${index})"
+                                alt="${car.name}"
+                                loading="lazy"
+                                class="vehicle-photo w-full h-full object-cover object-center"
+                            />
+                            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-charcoal to-transparent pointer-events-none"></div>
+                        </div>
+
+                        <div class="p-5 sm:p-6">
+                            <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">${car.year} • ${car.category}</div>
+                            <h3 onclick="openInspectionModal(${car.id})" class="text-lg sm:text-xl font-extrabold text-white mt-1 hover:text-goldLight transition-colors cursor-pointer">
+                                ${car.name}
+                            </h3>
+
+                            <div class="grid grid-cols-3 gap-2 rounded-2xl bg-white/[0.03] border border-white/5 p-3 mt-4 text-center">
+                                <div>
+                                    <span class="block text-[9px] uppercase tracking-wider text-slate-400">Output</span>
+                                    <strong class="text-xs font-extrabold text-white">${car.powerShort}</strong>
+                                </div>
+                                <div class="border-x border-white/10">
+                                    <span class="block text-[9px] uppercase tracking-wider text-slate-400">0–100 km/h</span>
+                                    <strong class="text-xs font-extrabold text-gold">${car.accel}</strong>
+                                </div>
+                                <div>
+                                    <span class="block text-[9px] uppercase tracking-wider text-slate-400">Mileage</span>
+                                    <strong class="text-xs font-extrabold text-white">${car.mileage}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-white/5 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="block text-[9px] uppercase tracking-widest text-slate-400 font-bold">Price</span>
+                            <span class="text-xl font-black gold-text">${formatCurrency(car.priceUSD)}</span>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="openInspectionModal(${car.id})"
+                            class="px-4 py-2.5 rounded-xl bg-gold/10 hover:bg-gold border border-gold/50 text-gold hover:text-obsidian text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer"
+                        >
+                            Inspect
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function applyInventoryFilters() {
+            const query = document.getElementById("searchModelInput").value.trim().toLowerCase();
+            const loc = document.getElementById("locationFilterSelect").value;
+            const cat = document.getElementById("categoryFilterSelect").value;
+            const maxPrice = document.getElementById("budgetFilterSelect").value;
+
+            const filtered = VEHICLES.filter(car => {
+                const matchesQuery = !query || car.name.toLowerCase().includes(query) || car.category.toLowerCase().includes(query);
+                const matchesLocation = loc === "all" || car.location === loc;
+                const matchesCategory = cat === "all" || car.category === cat;
+                const matchesBudget = maxPrice === "all" || car.priceUSD <= Number(maxPrice);
+                return matchesQuery && matchesLocation && matchesCategory && matchesBudget;
+            });
+
+            renderVehicleCards(filtered);
+        }
+
+        function resetInventoryFilters() {
+            document.getElementById("searchModelInput").value = "";
+            document.getElementById("locationFilterSelect").value = "all";
+            document.getElementById("categoryFilterSelect").value = "all";
+            document.getElementById("budgetFilterSelect").value = "all";
+            applyInventoryFilters();
+        }
+
+        function openInspectionModal(vehicleId) {
+            const car = VEHICLES.find(item => item.id === vehicleId);
+            if (!car) return;
+
+            activeVehicle = car;
+            activePhotoIdx = 0;
+
+            document.getElementById("modalVehicleBadge").textContent = car.badge;
+            document.getElementById("modalVehicleMeta").textContent = `${car.year} • ${car.category}`;
+            document.getElementById("modalVehicleTitle").textContent = car.name;
+            document.getElementById("modalVehiclePrice").textContent = formatCurrency(car.priceUSD);
+            document.getElementById("modalVehicleDesc").textContent = car.description;
+            document.getElementById("modalSpecEngine").textContent = car.engine;
+            document.getElementById("modalSpecAccel").textContent = car.accel;
+            document.getElementById("modalSpecMileage").textContent = car.mileage;
+            document.getElementById("modalSpecCity").textContent = car.location;
+            document.getElementById("modalShowroomAddress").textContent = car.address;
+
+            // Reset booking panels on modal open
+            document.getElementById("reservationForm").classList.add("hidden");
+            document.getElementById("reservationNotice").classList.add("hidden");
+            document.getElementById("reserveViewingBtn").classList.remove("hidden");
+
+            selectModalGalleryPhoto(0);
+
+            const modal = document.getElementById("inspectionModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function selectModalGalleryPhoto(idx) {
+            if (!activeVehicle || !activeVehicle.photos[idx]) return;
+            activePhotoIdx = idx;
+            const photoItem = activeVehicle.photos[idx];
+
+            const mainImg = document.getElementById("modalActivePhoto");
+            mainImg.dataset.fallbackApplied = "";
+            mainImg.onerror = () => handlePhotoError(mainImg, idx);
+            mainImg.src = photoItem.url;
+            mainImg.alt = `${activeVehicle.name} — ${photoItem.caption}`;
+
+            document.getElementById("modalPhotoCaption").textContent = photoItem.caption;
+
+            const thumbContainer = document.getElementById("modalThumbnails");
+            thumbContainer.innerHTML = "";
+
+            activeVehicle.photos.forEach((p, i) => {
+                const isSelected = i === idx;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectModalGalleryPhoto(i);
+                btn.className = `w-14 h-10 sm:w-16 sm:h-11 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                    isSelected ? "border-gold scale-105" : "border-white/20 opacity-70 hover:opacity-100"
+                }`;
+                btn.innerHTML = `
+                    <img src="${p.url}" onerror="handlePhotoError(this, ${i})" alt="${p.caption}" class="w-full h-full object-cover" />
+                `;
+                thumbContainer.appendChild(btn);
+            });
+        }
+
+        function toggleReservationForm() {
+            const form = document.getElementById("reservationForm");
+            const btn = document.getElementById("reserveViewingBtn");
+            const willOpen = form.classList.contains("hidden");
+
+            if (willOpen) {
+                form.classList.remove("hidden");
+                btn.classList.add("hidden");
+                const defaultDate = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+                document.getElementById("buyerDateInput").value = defaultDate;
+            } else {
+                form.classList.add("hidden");
+                btn.classList.remove("hidden");
+            }
+        }
+
+        function submitReservation(event) {
+            event.preventDefault();
+            if (!activeVehicle) return;
+
+            const name = document.getElementById("buyerNameInput").value.trim();
+            const date = document.getElementById("buyerDateInput").value;
+
+            document.getElementById("reservationForm").classList.add("hidden");
+            document.getElementById("reserveViewingBtn").classList.remove("hidden");
+
+            const notice = document.getElementById("reservationNotice");
+            const noticeText = document.getElementById("reservationNoticeText");
+            noticeText.textContent = `Request logged for ${name}: ${activeVehicle.name} viewing in ${activeVehicle.location} on ${date}. Our concierge team will follow up shortly.`;
+            notice.classList.remove("hidden");
+        }
+
+        function closeInspectionModal() {
+            const modal = document.getElementById("inspectionModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+            activeVehicle = null;
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target && event.target.id === "inspectionModal") {
+                closeInspectionModal();
+            }
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && activeVehicle) {
+                closeInspectionModal();
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderVehicleCards(VEHICLES);
+        });
+    </script>
+</body>
+</html>
